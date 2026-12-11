@@ -59,4 +59,40 @@
       }
     }, { passive: true });
   }
+
+  // click to copy the email address
+  var copyBtn = document.querySelector('.copy-email');
+  if (copyBtn) {
+    var copyTimer;
+    var announce = function (ok) {
+      var state = copyBtn.querySelector('.copy-state');
+      if (state) state.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+      copyBtn.classList.add('copied');
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { copyBtn.classList.remove('copied'); }, 1800);
+    };
+    copyBtn.addEventListener('click', function () {
+      var value = copyBtn.getAttribute('data-copy') || '';
+      var fallback = function () {
+        var ok = false;
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = value;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (err) { ok = false; }
+        announce(ok);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(function () { announce(true); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
 })();

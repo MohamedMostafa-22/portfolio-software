@@ -229,7 +229,7 @@ h1,h2,h3,p{margin:0}
 .contact-inner{display:flex;flex-direction:column;align-items:center;text-align:center}
 .contact .section-title{margin-bottom:22px}
 .contact-text{max-width:62ch;color:var(--accent);opacity:.9;font-size:1.02rem}
-.contact-actions{margin-top:34px}
+.contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px}
 .contact-links{display:flex;gap:22px;margin-top:34px}
 .contact-links a{color:#e8eae9;opacity:.85;transition:opacity .2s ease,transform .2s ease}
 .contact-links a:hover{opacity:1;transform:translateY(-2px);color:var(--accent)}
@@ -327,3 +327,22 @@ h1,h2,h3,p{margin:0}
 }
 .timeline.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:980px){.timeline.two{grid-template-columns:1fr}}
+
+/* click to copy + mail app link */
+.copy-wrap{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.copy-email{position:relative;display:inline-flex;align-items:center;gap:8px;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;transition:color .2s ease}
+.copy-email:hover{color:var(--accent)}
+.copy-email svg{width:14px;height:14px;opacity:.7;transition:opacity .2s ease}
+.copy-email:hover svg,.copy-email.copied svg{opacity:1}
+.copy-email.copied{color:var(--accent)}
+.copy-state{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);padding:3px 9px;border:1px solid rgba(110,231,183,.35);border-radius:999px;background:rgba(6,32,26,.96);color:#c7f9e5;font-size:.72rem;letter-spacing:.03em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.copy-email.copied .copy-state{opacity:1;transform:translate(-50%,0)}
+.mailto-link{font-size:.78rem;color:var(--muted);text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px;transition:color .2s ease}
+.mailto-link:hover{color:var(--accent)}
+
+@media (max-width:560px){
+  .contact-detail{flex-direction:column;gap:10px}
+  .contact-detail>span[aria-hidden]{display:none}
+  .contact-actions{width:100%}
+  .contact-actions .btn{flex:1 1 auto;justify-content:center}
+}
