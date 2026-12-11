@@ -1,5 +1,7 @@
 # Mohamed Mostafa — software developer portfolio
 
+**Live:** https://mohamedmostafa-22.github.io/portfolio-software/
+
 Static one-page site. No build step: plain HTML, CSS and a small JS file.
 
 ## Files
